@@ -1,0 +1,5 @@
+{
+  "name": "Smart Inventory",
+  "description": "Production-grade inventory and finance dashboard. Includes real-time stock tracking, sales logic, financial treasury, inter-account transfers, and AI-powered business advisory with CI/CD readiness.",
+  "requestFramePermissions": []
+}
