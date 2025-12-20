@@ -14,6 +14,13 @@
             font-family: 'Inter', sans-serif;
             background-color: #f8fafc;
         }
+        /* Ensure all inputs and selects have visible text */
+        input, select, textarea {
+            color: #0f172a !important; /* slate-900 */
+        }
+        input::placeholder, textarea::placeholder {
+            color: #94a3b8 !important; /* slate-400 */
+        }
         /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 8px;

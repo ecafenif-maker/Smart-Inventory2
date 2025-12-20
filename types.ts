@@ -8,7 +8,10 @@ export interface Product {
   minStock: number;
   price: number;
   cost: number;
+  dateAdded: string;
 }
+
+export type PaymentMethod = 'CASH' | 'BANK';
 
 export interface Sale {
   id: string;
@@ -18,22 +21,24 @@ export interface Sale {
   totalPrice: number;
   date: string;
   customerName: string;
+  paymentMethod: PaymentMethod;
 }
 
 export interface Transaction {
   id: string;
-  type: 'INCOME' | 'EXPENSE';
+  type: 'INCOME' | 'EXPENSE' | 'ADJUSTMENT';
   category: string;
   amount: number;
   description: string;
   date: string;
-  account: 'CASH' | 'BANK';
+  account: PaymentMethod;
+  relatedId?: string; // Links to Sale, Transfer, etc.
 }
 
 export interface Transfer {
   id: string;
-  fromAccount: 'CASH' | 'BANK';
-  toAccount: 'CASH' | 'BANK';
+  fromAccount: PaymentMethod;
+  toAccount: PaymentMethod;
   amount: number;
   date: string;
   note: string;
@@ -41,9 +46,9 @@ export interface Transfer {
 
 export interface DashboardStats {
   totalSales: number;
-  totalProfit: number;
-  totalStockValue: number;
-  lowStockItems: number;
+  totalIncome: number;
+  totalExpenses: number;
   cashBalance: number;
   bankBalance: number;
+  lowStockItems: number;
 }
